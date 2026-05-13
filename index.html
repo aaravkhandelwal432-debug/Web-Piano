@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Piano</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="piano-shell">
+    <section class="top-panel" aria-label="Piano controls">
+      <div>
+        <p class="eyebrow">Web Piano</p>
+        <h1>Play piano with your keyboard</h1>
+      </div>
+
+      <div class="controls">
+        <label class="control">
+          <span>Volume</span>
+          <input id="volume" type="range" min="0" max="1" value="0.45" step="0.01">
+        </label>
+
+        <label class="control">
+          <span>Piano Tone</span>
+          <select id="tone">
+            <option value="classic">Classic</option>
+            <option value="bright">Bright</option>
+            <option value="mellow">Mellow</option>
+          </select>
+        </label>
+
+        <label class="control">
+          <span>Sustain</span>
+          <input id="sustain" type="range" min="0.12" max="1.4" value="0.65" step="0.01">
+        </label>
+
+        <fieldset class="mode-control" aria-label="Play mode">
+          <legend>Play Mode</legend>
+          <button class="mode-button active" data-mode="normal" type="button">Normal</button>
+          <button class="mode-button" data-mode="sharp" type="button">Sharp</button>
+          <button class="mode-button" data-mode="major" type="button">Major</button>
+          <button class="mode-button" data-mode="minor" type="button">Minor</button>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="instrument" aria-label="Playable piano">
+      <div class="soundboard" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="keyboard" id="keyboard" aria-label="Piano keyboard"></div>
+    </section>
+
+    <section class="hint-bar" aria-label="Keyboard help">
+      <span>White keys: A S D F G H J K L</span>
+      <span>Black keys: W E T Y U</span>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
